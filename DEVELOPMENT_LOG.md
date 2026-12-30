@@ -4,8 +4,8 @@
 | # | Milestone | Status |
 |---|---|---|
 | 0 | Repository, documents and folders | Done (2026-12-30) |
-| 1 | Owner confirms the concept | Waiting for owner |
-| 2 | Tools work and an empty place opens in Studio | Not started |
+| 1 | Concept chosen | Done (owner left it to Claude, 2026-12-30) |
+| 2 | Tools work and an empty place builds | Not started |
 | 3 | One-customer prototype | Not started |
 | 4 | Full 10-minute loop with upgrades and saving | Not started |
 | 5 | Co-op and AI customer lines | Not started |
@@ -17,6 +17,7 @@
 | Date | Decision | Why |
 |---|---|---|
 | 2026-12-30 | Server decides all money and results | Prevents cheating |
+| 2026-12-30 | Work without Roblox Studio, through Open Cloud | The owner has no computer for it and wants automation |
 | 2026-12-30 | AI writes dialogue only | Keeps prices fair and works when AI is down |
 
 ## Entries (newest first)

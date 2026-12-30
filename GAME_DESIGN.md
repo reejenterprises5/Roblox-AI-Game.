@@ -1,7 +1,7 @@
 # Game design
 
-> **Placeholder.** This concept is a proposal. The owner has not confirmed it.
-> Working title: **Weird Customers**.
+> **First version of the concept.** The owner left the choice to Claude (2026-12-30) and can
+> change it at any time. Working title: **Weird Customers**.
 
 ## One sentence
 One to four friends run a small shop where strange customers haggle over every sale.
@@ -49,7 +49,9 @@ avatars only, which is required for the higher U.S. 18+ cash-out rate.
 ## Not in the first version
 Typing to the AI, trading, player-versus-player, several maps, seasonal events, paid items.
 
-## Open questions for the owner
-1. Is this the game you want, or do you have another idea?
-2. Which look: bright cartoon, spooky-funny, or something else?
-3. Final name?
+## Style (Claude's choice)
+Bright, blocky cartoon with funny, slightly spooky customers. Built from plain parts, so it
+runs well on phones and can be made without Studio.
+
+## Still to check
+Whether the name is already used on Roblox, before release.

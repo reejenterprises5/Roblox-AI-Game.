@@ -5,34 +5,58 @@ GAME_DESIGN.md, PROJECT_STRUCTURE.md and DEVELOPMENT_LOG.md first.
 
 ## Start here
 1. Work from branch `claude/fervent-goldberg-25jwnf` unless it has been merged into `main`.
-2. **Ask the owner to confirm the concept** and the three open questions in GAME_DESIGN.md.
-   Do not write game code before that.
-3. Ask whether the owner has Roblox Studio installed on a Windows or Mac computer.
-   Nobody can play-test without it.
+2. The owner has no game idea of their own, no computer with Roblox Studio, and wants the work
+   automated ("completely automated by you", 2026-12-30). So Claude makes the design and
+   technical choices. Do not ask the owner to choose between designs; decide, and log why.
+3. Phases 1-3 can be written and tested before the owner has a Roblox account. Start at once.
 
 ## Who does what
-| Claude | Owner |
+| Claude | Owner (only what Roblox requires from a person) |
 |---|---|
-| Writes the code, settings, tests and simple block-built map | Opens the place file in Studio and plays it |
-| Runs tests on the pure game rules | Reports what felt fun, confusing or broken, with screenshots |
-| Prepares store text and settings | Owns the Roblox account, ID checks, publishing and all spending |
+| Design, code, map, tests, icon, store text | Makes a Roblox account and passes the age check |
+| Creates the private game and uploads each version | Makes one API key and saves it in Claude's secure form |
+| Runs automated tests in Roblox's cloud | Plays each version on a phone and says if it is fun |
+| Prepares the release and analytics reviews | Approves going public, and any spending |
 
-Claude cannot run Studio in the cloud session, so untested parts must be reported as untested.
+Automated tests can prove that the rules work. They cannot prove that the game is fun or that
+the screen looks right on a phone, so report those as untested until the owner has played.
+
+## How it runs without Studio
+All calls go to `https://apis.roblox.com` with an `x-api-key` header. Documented, not yet tried:
+| Job | Endpoint | Scope |
+|---|---|---|
+| Create the private game | `POST /universes/v1/universes/create` (`isPublish: false`) | `universe:write` |
+| Upload a version | `PATCH /assets/v1/assets/{placeId}` with the place file | `universe:publish`, `universe-places:write` |
+| Run tests in the cloud | Luau Execution tasks (5 min each) | `universe.place.luau-execution-session:write` |
+
+- Recheck scope names on the API key page: Roblox's own pages name some of them differently.
+- Get the key with the `request_credential` tool: host `apis.roblox.com`, header `x-api-key`,
+  no prefix. Never ask for it in chat and never save it in this repository.
+- Ask for the key once there is a prototype to upload, with simple phone-browser steps. Give
+  the key only the scopes above, and an expiry date.
+- "Publish" through the API updates the game file. A new game stays private to the owner
+  until its audience is changed. Check that it is private after the first upload.
+- Avatar type (R15 only) and similar Studio settings must be set in the place file. Verify them
+  with a cloud test.
+- If creating the game by API fails, look for another official way before asking the owner.
+- Some instance types cannot be updated this way (for example `PartOperation`,
+  `SurfaceAppearance`). Build the map from plain parts.
 
 ## Phases
-Each phase ends with a commit, a DEVELOPMENT_LOG.md entry and an owner check.
+Each phase ends with a commit, a DEVELOPMENT_LOG.md entry and a short report to the owner.
 
 ### 1. Tools
 - Install Rojo, plus a Luau runner for tests. Building Rojo with `cargo` can be slow; use a
   long timeout and run nothing heavy beside it.
-- Build a `.rbxlx` place file from `default.project.json` and send it to the owner.
-- **Done when:** the owner opens the file in Studio with no errors.
+- Build a place file from `default.project.json`.
+- **Done when:** the place file builds and an example test passes.
 
 ### 2. Prototype: is haggling fun?
 - One counter, one customer, four haggle moves, coins, pre-written lines. No AI, no saving.
 - Haggle rules in `src/shared/Modules`, with tests.
-- **Done when:** the owner plays 10 customers and wants to keep going. If not, change the
-  haggling before building anything else.
+- Upload it privately once the key exists.
+- **Done when:** tests pass, and the owner has played 10 customers on a phone and wants to keep
+  going. Phase 3 code may start while waiting, but fix the haggling first if it is not fun.
 
 ### 3. Full loop
 - Stock, queue, 6 customer types, 8 upgrades, collection book, saving.
@@ -50,11 +74,14 @@ Each phase ends with a commit, a DEVELOPMENT_LOG.md entry and an owner check.
 - Works on a phone. First sale within 60 seconds, with no text wall.
 - Custom icon and thumbnail. Roblox requires a custom thumbnail for home-page recommendations.
 - Analytics for: first sale, first upgrade, leaving point, next-day return.
-- R15 avatars only (set in Studio: Avatar > Settings > R15 Only).
+- R15 avatars only.
 - **Done when:** three people who have never seen it can play without help.
 
 ### 6. Release test
-- Owner completes the age check and rating questionnaire, then releases to ages 16+ (free).
+- Owner completes the age check. Claude drafts the rating answers for the owner to submit.
+- Release to ages 16+ (free) **only after the owner says yes**. Roblox documents this step in
+  Studio, so first find out whether it can be done in a browser or by API. This is the main
+  unsolved step.
 - For under-16s later: government ID (or face age check if under 18), 2-step verification, a
   refundable 1,000 Robux fee or a 2-month subscription, and 100 plays by engaged players.
 - Optional ad test of $50-$100. **Only the owner approves spending.**

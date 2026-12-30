@@ -5,6 +5,9 @@
 *.rbxlx.lock
 sourcemap.json
 
+# Build output
+build/
+
 # System files
 .DS_Store
 Thumbs.db

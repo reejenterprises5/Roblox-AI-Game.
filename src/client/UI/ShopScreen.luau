@@ -136,7 +136,7 @@ function ShopScreen.new(playerGui: Instance, onAction: (string) -> ())
 	text("OfferTitle", "Their offer", 0.06, 0.45, 0.88, 0.14, GREY, 16, offer)
 	self.offer = text("Price", "", 0.06, 0.59, 0.88, 0.36, INK, 54, offer)
 
-	self.reaction = text("Reaction", "", 0.24, 0.25, 0.52, 0.09, WHITE, 28, gui)
+	self.reaction = text("Reaction", "", 0.23, 0.29, 0.19, 0.24, WHITE, 28, gui)
 	make("UIStroke", { Color = INK, Thickness = 2 }, self.reaction)
 
 	-- Bottom: a one-line lesson, the four moves and the big sell button

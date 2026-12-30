@@ -74,6 +74,19 @@ return {
 			check.equal(run.view().coins, 0, "coins reset")
 		end
 	end,
+	["customers leave the shop and the next one comes in"] = function()
+		local run = begin(7)
+		local workspace = run.game:GetService("Workspace")
+		run.wait(2)
+		run.tap("Sell")
+		run.wait(2)
+		check.equal(workspace:FindFirstChild("Customer"), nil, "the shop is empty")
+		run.tap("Next")
+		run.wait(2)
+		local customer = workspace:FindFirstChild("Customer")
+		check.truthy(customer, "a new customer came in")
+		check.truthy(math.abs(customer.Root.CFrame.Position.Z) < 0.5, "and stands at the counter")
+	end,
 	["cheating messages change nothing"] = function()
 		local run = begin(2)
 		local before = run.view()

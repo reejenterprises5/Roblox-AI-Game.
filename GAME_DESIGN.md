@@ -17,6 +17,20 @@ Friends who play together on phones and computers. The first release is for ages
 4. **Earn** coins, or lose the customer when their patience runs out.
 5. **Upgrade** the shop, which attracts stranger and richer customers.
 
+### Haggle rules in the prototype
+| Move | Raise | Patience cost | Risk |
+|---|---|---|---|
+| Charm | Small | Small | None |
+| Joke | Big | Gives some back if it lands | Can flop: no raise, big patience loss |
+| Hold firm | Big | Big | None |
+| Walk away | Biggest | Medium | Once per customer; they may leave for good |
+
+- **SELL** takes the current offer at any time. Each customer has a secret limit, shown after the sale.
+- Repeating a move is weaker and more annoying. Patience at zero means no sale.
+- Each customer loves one move and hates another. Their greeting hints at it.
+- There is no countdown yet: a customer waits until you act.
+- A shift is 10 customers of 3 types, then a summary. Exact numbers are in `HaggleConfig.luau`.
+
 ## Why play together
 One player can haggle while others restock, calm the queue or catch shoplifters.
 It must also be fun alone.

@@ -1,23 +1,29 @@
 # Project structure
 
-The folders exist, but they hold no scripts yet. File names below are examples.
-
 ```text
-default.project.json      Rojo map from these folders to Roblox
+default.project.json      Rojo map from these folders to Roblox, plus game settings and remotes
 src/
   server/                 -> ServerScriptService.Server
     init.server.luau        starts the services
-    Services/               ShopService, CustomerService, DataService, DialogueService
+    Services/               ShopService (each player's shift), MapService (builds the shop)
+                            later: CustomerService, DataService, DialogueService
   client/                 -> StarterPlayer.StarterPlayerScripts.Client
-    init.client.luau        starts the controllers
-    Controllers/            input, camera, sound
-    UI/                     screens and buttons
+    init.client.luau        starts the controller
+    Controllers/            ShopController (taps and answers), CustomerStage (3D customer, camera)
+    UI/                     ShopScreen
   shared/                 -> ReplicatedStorage.Shared
-    Config/                 prices, customers, upgrades, fallback lines
-    Modules/                pure rules, such as the haggle calculation
-    Types/                  shared Luau types
-tests/                    tests for the pure rules (not shipped in the game)
+    Config/                 HaggleConfig (balance), Customers, CustomerLooks, Items, Lines, ShopMap
+    Modules/                pure rules: Haggle (one sale), Shift (ten customers), RateLimiter
+    Types/                  HaggleTypes
+tests/                    not shipped in the game
+  haggle, shift             the rules
+  balance                   pretend players with different habits
+  game                      plays the built place file through fakeRoblox.luau
+tools/preview/            rough pictures of the game
 ```
+
+Messages: `Remotes.Request` (player to server: the name of an action) and `Remotes.View`
+(server to player: everything they may see). The customer's secret limit is sent only after the sale.
 
 ## Who does what
 | Part | Does | Must never |

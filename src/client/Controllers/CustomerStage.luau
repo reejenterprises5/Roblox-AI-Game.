@@ -15,8 +15,8 @@ local SHAKE_SECONDS = 0.45
 
 -- Brow angle in degrees (positive looks angry) and mouth size for each mood.
 local FACES = {
-	happy = { brow = -12, mouth = Vector3.new(1.2, 0.55, 0.2) },
-	calm = { brow = 0, mouth = Vector3.new(1, 0.25, 0.2) },
+	happy = { brow = 0, mouth = Vector3.new(1.2, 0.55, 0.2) },
+	calm = { brow = 5, mouth = Vector3.new(1, 0.25, 0.2) },
 	annoyed = { brow = 16, mouth = Vector3.new(0.8, 0.15, 0.2) },
 	furious = { brow = 30, mouth = Vector3.new(1.1, 0.7, 0.2) },
 }
@@ -82,6 +82,11 @@ function CustomerStage.step(self: any, now: number)
 	end
 	local progress = math.clamp((now - self.moveStart) / WALK_SECONDS, 0, 1)
 	local position = self.from:Lerp(self.to, progress)
+	if progress >= 1 and self.to == ShopMap.doorSpot then
+		model:Destroy() -- out of the door and gone
+		self.model = nil
+		return
+	end
 	local bounce = if progress < 1
 		then math.abs(math.sin(progress * math.pi * 4)) * 0.8
 		else (math.sin(now * 2.5) + 1) * 0.06
@@ -117,9 +122,8 @@ end
 
 function CustomerStage.update(self: any, view: HaggleTypes.PublicView)
 	local now = os.clock()
-	local arriving = self.model == nil
-		or view.customerNumber ~= self.visitor
-		or (view.phase == "haggling" and view.turns == 0 and self.to == ShopMap.doorSpot)
+	local arriving = view.phase == "haggling"
+		and (self.model == nil or view.customerNumber ~= self.visitor or self.to == ShopMap.doorSpot)
 
 	if arriving then
 		if self.model then

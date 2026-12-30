@@ -52,6 +52,9 @@ Each phase ends with a commit, a DEVELOPMENT_LOG.md entry and a short report to 
 - **Done when:** the place file builds and an example test passes.
 
 ### 2. Prototype: is haggling fun?
+**Status 2026-12-30: written and tested outside Roblox. Waiting for the owner's account and key,
+then upload it and have the owner play.**
+
 - One counter, one customer, four haggle moves, coins, pre-written lines. No AI, no saving.
 - Haggle rules in `src/shared/Modules`, with tests.
 - Upload it privately once the key exists.

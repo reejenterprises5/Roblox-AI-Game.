@@ -1,0 +1,13 @@
+# Built or locked Roblox place files
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+sourcemap.json
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
